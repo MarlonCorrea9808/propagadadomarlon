@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marlon Corrêa - Sites e Artes</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marlon Corrêa | Neymar da CBH</title>
 
   <style>
     *{
@@ -13,313 +13,575 @@
       font-family:Arial, Helvetica, sans-serif;
     }
 
+    html{
+      scroll-behavior:smooth;
+    }
+
     body{
       background:#050505;
       color:#fff;
       overflow-x:hidden;
     }
 
+    a{
+      text-decoration:none;
+    }
+
     .hero{
       min-height:100vh;
-      padding:25px;
+      position:relative;
+      padding:26px;
+      overflow:hidden;
       background:
-        linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.92)),
+        radial-gradient(circle at 20% 25%, rgba(255,204,0,.25), transparent 28%),
+        radial-gradient(circle at 80% 15%, rgba(37,211,102,.18), transparent 28%),
+        linear-gradient(rgba(0,0,0,.56), rgba(0,0,0,.96)),
         url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=80");
       background-size:cover;
       background-position:center;
     }
 
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(120deg, rgba(255,204,0,.08), transparent 35%, rgba(37,211,102,.08)),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,.025) 0px,
+          rgba(255,255,255,.025) 1px,
+          transparent 1px,
+          transparent 70px
+        );
+      pointer-events:none;
+    }
+
+    .hero::after{
+      content:"FAVELA VENCEU";
+      position:absolute;
+      right:25px;
+      bottom:20px;
+      font-size:76px;
+      font-weight:900;
+      color:rgba(255,204,0,.08);
+      letter-spacing:5px;
+      z-index:1;
+    }
+
     .menu{
+      max-width:1200px;
+      margin:auto;
       display:flex;
-      justify-content:space-between;
       align-items:center;
-      gap:20px;
+      justify-content:space-between;
+      position:relative;
+      z-index:3;
+      background:rgba(0,0,0,.38);
+      border:1px solid rgba(255,204,0,.25);
+      border-radius:22px;
+      padding:16px 18px;
+      backdrop-filter:blur(10px);
     }
 
     .logo h2{
       color:#ffcc00;
       font-size:30px;
-      text-shadow:0 0 15px #ffcc00;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      text-shadow:0 0 18px #ffcc00;
     }
 
     .logo span{
       display:block;
       margin-top:5px;
       color:#25d366;
-      font-weight:bold;
+      font-size:13px;
+      font-weight:900;
       letter-spacing:2px;
       text-transform:uppercase;
-      text-shadow:0 0 12px #25d366;
-      font-size:13px;
+      text-shadow:0 0 14px #25d366;
     }
 
-    .menu a,
-    .botao{
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .nav-links a{
+      color:#fff;
+      font-weight:bold;
+      font-size:14px;
+    }
+
+    .btn{
+      display:inline-block;
+      border:none;
       background:#25d366;
-      color:white;
+      color:#fff;
       padding:14px 24px;
       border-radius:40px;
-      text-decoration:none;
-      font-weight:bold;
+      font-weight:900;
+      box-shadow:0 0 22px rgba(37,211,102,.55);
+      transition:.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 0 32px rgba(37,211,102,.85);
+    }
+
+    .btn-gold{
+      background:#ffcc00;
+      color:#000;
+      box-shadow:0 0 22px rgba(255,204,0,.55);
+    }
+
+    .hero-content{
+      max-width:1200px;
+      margin:110px auto 0;
+      position:relative;
+      z-index:3;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:35px;
+      align-items:center;
+    }
+
+    .tag{
       display:inline-block;
-      box-shadow:0 0 20px rgba(37,211,102,.6);
+      color:#000;
+      background:#ffcc00;
+      padding:9px 16px;
+      border-radius:30px;
+      font-weight:900;
+      margin-bottom:18px;
+      box-shadow:0 0 20px rgba(255,204,0,.45);
     }
 
-    .hero-texto{
-      max-width:850px;
-      margin-top:130px;
-    }
-
-    .hero-texto h1{
-      font-size:56px;
-      line-height:1.05;
+    .hero-text h1{
+      font-size:62px;
+      line-height:1.02;
       text-transform:uppercase;
     }
 
-    .hero-texto h1 span{
+    .hero-text h1 span{
       color:#ffcc00;
-      text-shadow:0 0 18px #ffcc00;
+      text-shadow:0 0 20px #ffcc00;
     }
 
-    .hero-texto p{
-      margin:25px 0;
+    .hero-text p{
+      color:#e6e6e6;
       font-size:21px;
-      color:#ddd;
-      line-height:1.5;
+      line-height:1.55;
+      margin:24px 0;
+      max-width:780px;
     }
 
-    .botoes{
+    .actions{
       display:flex;
       gap:15px;
       flex-wrap:wrap;
     }
 
-    .botao-amarelo{
-      background:#ffcc00;
-      color:#000;
-      box-shadow:0 0 20px rgba(255,204,0,.6);
+    .hero-card{
+      background:rgba(5,5,5,.78);
+      border:1px solid rgba(255,204,0,.45);
+      border-radius:28px;
+      padding:28px;
+      box-shadow:0 0 35px rgba(0,0,0,.7);
+      backdrop-filter:blur(12px);
+    }
+
+    .hero-card h3{
+      color:#ffcc00;
+      font-size:26px;
+      margin-bottom:16px;
+    }
+
+    .hero-card ul{
+      list-style:none;
+    }
+
+    .hero-card li{
+      padding:13px 0;
+      border-bottom:1px solid rgba(255,255,255,.1);
+      color:#ddd;
+      font-size:17px;
+    }
+
+    .hero-card li strong{
+      color:#25d366;
     }
 
     section{
-      padding:75px 25px;
+      padding:82px 24px;
       text-align:center;
     }
 
-    section h2{
-      font-size:38px;
-      margin-bottom:15px;
-      color:#ffcc00;
-      text-shadow:0 0 14px #ffcc00;
+    .section-title{
+      max-width:850px;
+      margin:0 auto 42px;
     }
 
-    section .sub{
-      max-width:700px;
-      margin:0 auto 40px;
-      color:#ccc;
+    .section-title h2{
+      color:#ffcc00;
+      font-size:42px;
+      text-transform:uppercase;
+      text-shadow:0 0 16px rgba(255,204,0,.7);
+      margin-bottom:14px;
+    }
+
+    .section-title p{
+      color:#cfcfcf;
       font-size:18px;
-      line-height:1.5;
+      line-height:1.6;
     }
 
     .cards{
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
-      gap:25px;
-      max-width:1100px;
+      max-width:1150px;
       margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+      gap:24px;
     }
 
     .card{
-      background:rgba(15,15,15,.95);
-      border:2px solid rgba(255,204,0,.7);
-      border-radius:22px;
-      padding:30px;
-      box-shadow:0 0 25px rgba(255,204,0,.18);
+      background:linear-gradient(180deg, #141414, #090909);
+      border:1px solid rgba(255,204,0,.35);
+      border-radius:24px;
+      padding:28px;
+      text-align:left;
+      box-shadow:0 0 24px rgba(255,204,0,.10);
       transition:.3s;
     }
 
     .card:hover{
       transform:translateY(-8px);
-      box-shadow:0 0 35px rgba(255,204,0,.45);
+      border-color:#ffcc00;
+      box-shadow:0 0 35px rgba(255,204,0,.30);
+    }
+
+    .icon{
+      width:54px;
+      height:54px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#ffcc00;
+      color:#000;
+      font-size:28px;
+      margin-bottom:18px;
+      box-shadow:0 0 22px rgba(255,204,0,.35);
     }
 
     .card h3{
       color:#ffcc00;
-      font-size:24px;
-      margin-bottom:15px;
+      font-size:23px;
+      margin-bottom:12px;
     }
 
     .card p{
       color:#ccc;
-      line-height:1.5;
+      line-height:1.55;
+      font-size:16px;
     }
 
     .portfolio{
-      background:#0b0b0b;
+      background:
+        linear-gradient(rgba(0,0,0,.90), rgba(0,0,0,.96)),
+        radial-gradient(circle at center, rgba(255,204,0,.13), transparent 45%);
     }
 
-    .trabalhos{
-      display:grid;
-      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-      gap:25px;
-      max-width:1150px;
+    .works{
+      max-width:1180px;
       margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(255px,1fr));
+      gap:24px;
     }
 
-    .trabalho{
-      background:#111;
-      border-radius:20px;
+    .work{
       overflow:hidden;
-      border:1px solid #333;
-      box-shadow:0 0 20px rgba(0,0,0,.8);
+      background:#111;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.12);
       text-align:left;
+      box-shadow:0 0 28px rgba(0,0,0,.65);
+      transition:.3s;
     }
 
-    .thumb{
-      height:150px;
-      background:linear-gradient(135deg, #ffcc00, #111, #25d366);
+    .work:hover{
+      transform:translateY(-8px);
+      border-color:#ffcc00;
+    }
+
+    .work-img{
+      min-height:165px;
       display:flex;
-      align-items:center;
-      justify-content:center;
-      color:#000;
-      font-size:28px;
-      font-weight:bold;
-      text-align:center;
+      align-items:end;
       padding:20px;
+      background:
+        linear-gradient(135deg, rgba(255,204,0,.9), rgba(0,0,0,.88) 55%, rgba(37,211,102,.8)),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.08) 0 2px, transparent 2px 12px);
     }
 
-    .trabalho-info{
-      padding:20px;
+    .work-img h3{
+      color:#fff;
+      font-size:27px;
+      text-shadow:0 0 15px #000;
+      text-transform:uppercase;
     }
 
-    .trabalho-info h3{
+    .work-body{
+      padding:22px;
+    }
+
+    .work-body strong{
+      display:block;
       color:#ffcc00;
+      margin-bottom:8px;
+      font-size:18px;
+    }
+
+    .work-body p{
+      color:#ccc;
+      line-height:1.5;
+      font-size:15px;
+    }
+
+    .process{
+      background:#080808;
+    }
+
+    .timeline{
+      max-width:1050px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(160px,1fr));
+      gap:16px;
+    }
+
+    .step{
+      background:#111;
+      border:1px solid rgba(37,211,102,.35);
+      border-radius:20px;
+      padding:24px 15px;
+      box-shadow:0 0 20px rgba(37,211,102,.10);
+    }
+
+    .step span{
+      display:block;
+      color:#25d366;
+      font-size:30px;
+      font-weight:900;
       margin-bottom:8px;
     }
 
-    .trabalho-info p{
-      color:#ccc;
-      font-size:15px;
-      line-height:1.4;
+    .step p{
+      color:#fff;
+      font-weight:bold;
     }
 
-    .precos strong{
+    .prices strong{
       display:block;
       color:#25d366;
-      font-size:34px;
-      margin:15px 0;
+      font-size:36px;
+      margin:14px 0;
     }
 
-    .destaque{
+    .featured{
       border-color:#25d366;
-      box-shadow:0 0 30px rgba(37,211,102,.35);
+      box-shadow:0 0 30px rgba(37,211,102,.22);
     }
 
-    .sobre{
+    .about{
       background:
-        linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.95)),
-        linear-gradient(135deg, #111, #1c1600);
+        linear-gradient(rgba(0,0,0,.86), rgba(0,0,0,.96)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
+      background-size:cover;
+      background-position:center;
     }
 
-    .sobre-box{
-      max-width:900px;
+    .about-box{
+      max-width:950px;
       margin:auto;
-      background:#111;
-      padding:35px;
-      border-radius:25px;
-      border:1px solid #ffcc00;
-      box-shadow:0 0 25px rgba(255,204,0,.2);
+      background:rgba(0,0,0,.78);
+      border:1px solid rgba(255,204,0,.45);
+      border-radius:28px;
+      padding:36px;
+      box-shadow:0 0 35px rgba(0,0,0,.7);
+      text-align:left;
     }
 
-    .sobre-box p{
+    .about-box p{
+      color:#e1e1e1;
+      font-size:19px;
+      line-height:1.75;
+      margin-bottom:18px;
+    }
+
+    .quote{
+      color:#ffcc00 !important;
+      font-size:24px !important;
+      font-weight:900;
+      text-align:center;
+    }
+
+    .contact{
+      background:#101010;
+    }
+
+    .contact-box{
+      max-width:850px;
+      margin:auto;
+      background:linear-gradient(135deg, #151515, #070707);
+      border:1px solid rgba(255,204,0,.4);
+      border-radius:28px;
+      padding:38px;
+      box-shadow:0 0 30px rgba(255,204,0,.16);
+    }
+
+    .contact-box p{
       color:#ddd;
       font-size:19px;
-      line-height:1.7;
-    }
-
-    .contato{
-      background:#111;
-    }
-
-    .contato p{
-      margin-bottom:25px;
-      color:#ddd;
-      font-size:19px;
+      line-height:1.6;
+      margin-bottom:24px;
     }
 
     footer{
       background:#000;
       text-align:center;
-      padding:25px;
+      padding:28px;
       color:#aaa;
       font-size:14px;
     }
 
-    @media(max-width:768px){
+    .whatsapp-float{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:20;
+      background:#25d366;
+      color:white;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      box-shadow:0 0 25px rgba(37,211,102,.8);
+      animation:pulse 1.5s infinite;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.08);}
+      100%{transform:scale(1);}
+    }
+
+    @media(max-width:900px){
+      .hero-content{
+        grid-template-columns:1fr;
+        margin-top:70px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero-text h1{
+        font-size:45px;
+      }
+
+      .hero::after{
+        font-size:48px;
+      }
+    }
+
+    @media(max-width:600px){
       .hero{
-        padding:20px;
+        padding:18px;
         text-align:center;
       }
 
       .menu{
-        flex-direction:column;
-      }
-
-      .logo h2{
-        font-size:28px;
-      }
-
-      .logo span{
-        font-size:12px;
-      }
-
-      .hero-texto{
-        margin-top:90px;
-      }
-
-      .hero-texto h1{
-        font-size:36px;
-      }
-
-      .hero-texto p{
-        font-size:18px;
-      }
-
-      .botoes{
         justify-content:center;
       }
 
-      .botao,
-      .menu a{
+      .logo h2{
+        font-size:25px;
+      }
+
+      .logo span{
+        font-size:11px;
+      }
+
+      .hero-content{
+        margin-top:58px;
+      }
+
+      .hero-text h1{
+        font-size:34px;
+      }
+
+      .hero-text p{
+        font-size:17px;
+      }
+
+      .actions{
+        justify-content:center;
+      }
+
+      .btn{
         width:100%;
-        max-width:320px;
         text-align:center;
       }
 
-      section{
-        padding:60px 18px;
+      .hero-card{
+        text-align:left;
+        padding:22px;
       }
 
-      section h2{
+      section{
+        padding:62px 18px;
+      }
+
+      .section-title h2{
         font-size:30px;
       }
 
-      .thumb{
-        height:130px;
-        font-size:23px;
+      .section-title p{
+        font-size:16px;
       }
 
-      .sobre-box{
-        padding:25px;
+      .about-box,
+      .contact-box{
+        padding:24px;
+        text-align:center;
       }
 
-      .sobre-box p{
+      .about-box p{
         font-size:17px;
+      }
+
+      .quote{
+        font-size:20px !important;
+      }
+
+      .hero::after{
+        display:none;
       }
     }
   </style>
 </head>
 
 <body>
+
+  <a class="whatsapp-float" href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Vim%20pelo%20seu%20site%20e%20quero%20fazer%20um%20orçamento." target="_blank">☎</a>
 
   <header class="hero" id="inicio">
     <nav class="menu">
@@ -328,162 +590,225 @@
         <span>Vulgo Neymar da CBH</span>
       </div>
 
-      <a href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Vim%20pelo%20seu%20site%20e%20quero%20fazer%20um%20orçamento." target="_blank">
+      <div class="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Trabalhos</a>
+        <a href="#planos">Planos</a>
+        <a href="#contato">Contato</a>
+      </div>
+
+      <a class="btn" href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Quero%20fazer%20um%20orçamento." target="_blank">
         WhatsApp
       </a>
     </nav>
 
-    <div class="hero-texto">
-      <h1>Sites, artes e divulgação para <span>negócios da quebrada</span></h1>
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="tag">Portfólio profissional • Favela venceu</span>
 
-      <p>
-        Criação de sites, flyers, cardápios digitais e páginas profissionais para ajudar pequenos negócios,
-        artistas e empreendedores a venderem mais todos os dias.
-      </p>
+        <h1>Da quebrada para o mundo: <span>a favela venceu</span></h1>
 
-      <div class="botoes">
-        <a class="botao botao-amarelo" href="#portfolio">Ver meus trabalhos</a>
-        <a class="botao" href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Quero%20fazer%20um%20orçamento." target="_blank">
-          Fazer orçamento
-        </a>
+        <p>
+          Eu crio sites, artes, cardápios digitais e páginas profissionais para negócios,
+          artistas e empreendedores que querem vender mais e passar confiança.
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-gold" href="#portfolio">Ver meus trabalhos</a>
+          <a class="btn" href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20orçamento." target="_blank">
+            Fazer orçamento
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>A favela sempre teve talento. Agora também tem tecnologia.</h3>
+        <ul>
+          <li><strong>✓</strong> Sites modernos e responsivos</li>
+          <li><strong>✓</strong> Artes para Instagram e WhatsApp</li>
+          <li><strong>✓</strong> Cardápios digitais com pedido direto</li>
+          <li><strong>✓</strong> Visual profissional para gerar confiança</li>
+          <li><strong>✓</strong> Foco em vendas e divulgação</li>
+        </ul>
       </div>
     </div>
   </header>
 
-  <section>
-    <h2>O que eu faço</h2>
-    <p class="sub">
-      Soluções digitais com visual profissional, identidade forte e foco em atrair clientes pelo WhatsApp e redes sociais.
-    </p>
+  <section id="servicos">
+    <div class="section-title">
+      <h2>O que eu faço</h2>
+      <p>
+        Soluções digitais com estética forte, comunicação clara e foco em transformar visitantes em clientes.
+      </p>
+    </div>
 
     <div class="cards">
       <div class="card">
+        <div class="icon">💻</div>
         <h3>Sites Profissionais</h3>
-        <p>Sites para lancherias, barbearias, adegas, lojas, artistas, oficinas e pequenos negócios.</p>
+        <p>Sites para lancherias, adegas, barbearias, artistas, oficinas, lojas e pequenos negócios.</p>
       </div>
 
       <div class="card">
+        <div class="icon">🎨</div>
         <h3>Flyers e Artes</h3>
-        <p>Artes chamativas para Instagram, WhatsApp, eventos, promoções e divulgação local.</p>
+        <p>Artes chamativas para divulgação, eventos, promoções, capas musicais e redes sociais.</p>
       </div>
 
       <div class="card">
+        <div class="icon">📱</div>
         <h3>Cardápio Digital</h3>
-        <p>Cardápios online com produtos, preços, fotos e botão direto para pedido no WhatsApp.</p>
+        <p>Cardápios online com produtos, preços, fotos e botão direto para o WhatsApp.</p>
       </div>
 
       <div class="card">
-        <h3>Divulgação</h3>
-        <p>Ideias para melhorar sua presença digital e passar mais confiança para seus clientes.</p>
+        <div class="icon">🚀</div>
+        <h3>Estratégia de Vendas</h3>
+        <p>Organização visual e ideias para seu negócio parecer mais profissional e vender melhor.</p>
       </div>
     </div>
   </section>
 
   <section class="portfolio" id="portfolio">
-    <h2>Meus trabalhos</h2>
-    <p class="sub">
-      Alguns modelos de projetos que já desenvolvi e posso criar para o seu negócio também.
-    </p>
+    <div class="section-title">
+      <h2>Meus trabalhos</h2>
+      <p>
+        Alguns modelos e projetos que já desenvolvi. Isso ajuda o cliente a ver meu estilo e confiar no serviço.
+      </p>
+    </div>
 
-    <div class="trabalhos">
-      <div class="trabalho">
-        <div class="thumb">MotoMoto Lanches</div>
-        <div class="trabalho-info">
-          <h3>Site de Lancheria</h3>
-          <p>Cardápio digital com tema favela, botão de pedido e visual chamativo.</p>
+    <div class="works">
+      <div class="work">
+        <div class="work-img"><h3>MotoMoto Lanches</h3></div>
+        <div class="work-body">
+          <strong>Site de lancheria</strong>
+          <p>Cardápio digital com tema favela, produtos em destaque e botão para pedido no WhatsApp.</p>
         </div>
       </div>
 
-      <div class="trabalho">
-        <div class="thumb">Adega 19</div>
-        <div class="trabalho-info">
-          <h3>Site de Adega</h3>
-          <p>Catálogo de bebidas, botões de delivery e identidade visual forte.</p>
+      <div class="work">
+        <div class="work-img"><h3>Adega 19</h3></div>
+        <div class="work-body">
+          <strong>Site de adega</strong>
+          <p>Catálogo de bebidas, botões de delivery, identidade visual forte e foco em vendas.</p>
         </div>
       </div>
 
-      <div class="trabalho">
-        <div class="thumb">Barbearia</div>
-        <div class="trabalho-info">
-          <h3>Site de Barbearia</h3>
-          <p>Página com serviços, agenda, estilo moderno e foco em agendamentos.</p>
+      <div class="work">
+        <div class="work-img"><h3>Barbearia</h3></div>
+        <div class="work-body">
+          <strong>Página de serviços</strong>
+          <p>Site com serviços, valores, agenda e visual moderno para atrair clientes.</p>
         </div>
       </div>
 
-      <div class="trabalho">
-        <div class="thumb">Refrilav</div>
-        <div class="trabalho-info">
-          <h3>Site de Serviços</h3>
-          <p>Site para manutenção de geladeiras, máquinas de lavar e ar-condicionado.</p>
+      <div class="work">
+        <div class="work-img"><h3>Refrilav</h3></div>
+        <div class="work-body">
+          <strong>Site de manutenção</strong>
+          <p>Página para serviços de geladeira, máquina de lavar, freezer e ar-condicionado.</p>
         </div>
       </div>
 
-      <div class="trabalho">
-        <div class="thumb">ProdHora</div>
-        <div class="trabalho-info">
-          <h3>Projeto Musical</h3>
-          <p>Página para produtora, artistas, músicas lançadas e identidade musical.</p>
+      <div class="work">
+        <div class="work-img"><h3>ProdHora</h3></div>
+        <div class="work-body">
+          <strong>Projeto musical</strong>
+          <p>Identidade visual para produtora, artistas, músicas lançadas e divulgação digital.</p>
         </div>
       </div>
 
-      <div class="trabalho">
-        <div class="thumb">Flyers</div>
-        <div class="trabalho-info">
-          <h3>Artes para Divulgação</h3>
-          <p>Flyers para eventos, pagodes, aniversários, lanches e redes sociais.</p>
+      <div class="work">
+        <div class="work-img"><h3>Flyers</h3></div>
+        <div class="work-body">
+          <strong>Artes para divulgação</strong>
+          <p>Flyers para pagodes, aniversários, lanches, artistas, eventos e redes sociais.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="precos">
-    <h2>Planos iniciais</h2>
-    <p class="sub">Valores acessíveis para quem está começando e quer aparecer de forma profissional.</p>
+  <section class="process">
+    <div class="section-title">
+      <h2>Como funciona</h2>
+      <p>Um processo simples, organizado e profissional para tirar sua ideia do papel.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="step"><span>01</span><p>Ideia</p></div>
+      <div class="step"><span>02</span><p>Planejamento</p></div>
+      <div class="step"><span>03</span><p>Design</p></div>
+      <div class="step"><span>04</span><p>Desenvolvimento</p></div>
+      <div class="step"><span>05</span><p>Entrega</p></div>
+      <div class="step"><span>06</span><p>Suporte</p></div>
+    </div>
+  </section>
+
+  <section class="prices" id="planos">
+    <div class="section-title">
+      <h2>Planos iniciais</h2>
+      <p>Valores acessíveis para quem quer começar com presença profissional na internet.</p>
+    </div>
 
     <div class="cards">
       <div class="card">
+        <div class="icon">🖼️</div>
         <h3>Flyer Simples</h3>
         <strong>R$ 50</strong>
-        <p>Arte para divulgação em redes sociais e WhatsApp.</p>
+        <p>Arte para divulgação em WhatsApp, Instagram, stories e promoções.</p>
       </div>
 
-      <div class="card destaque">
+      <div class="card featured">
+        <div class="icon">⚡</div>
         <h3>Página Profissional</h3>
         <strong>R$ 250</strong>
-        <p>Site simples com visual moderno e botão direto para WhatsApp.</p>
+        <p>Site simples com visual moderno, informações do negócio e botão de WhatsApp.</p>
       </div>
 
       <div class="card">
+        <div class="icon">🏆</div>
         <h3>Site Completo</h3>
         <strong>R$ 600+</strong>
-        <p>Site com várias seções, catálogo, serviços e identidade visual.</p>
+        <p>Site com várias seções, serviços, catálogo, portfólio e identidade visual completa.</p>
       </div>
     </div>
   </section>
 
-  <section class="sobre">
-    <h2>Por que contratar?</h2>
+  <section class="about">
+    <div class="section-title">
+      <h2>Minha visão</h2>
+    </div>
 
-    <div class="sobre-box">
+    <div class="about-box">
+      <p class="quote">“A favela não precisa pedir licença para vencer. Ela só precisa de oportunidade, visão e tecnologia.”</p>
+
       <p>
-        Meu trabalho é ajudar negócios da quebrada, artistas e empreendedores a terem uma presença digital mais forte.
-        Um site bem feito passa confiança, mostra profissionalismo e facilita o cliente chamar no WhatsApp.
-        Aqui a ideia é simples: criar algo bonito, direto e feito para vender.
+        Meu objetivo é ajudar pequenos negócios, artistas e empreendedores a mostrarem seu valor com uma imagem profissional.
+        Um site bem feito passa confiança, facilita o contato e transforma uma ideia simples em uma apresentação de respeito.
+      </p>
+
+      <p>
+        Eu conheço a realidade da quebrada e sei que muitos negócios bons deixam de vender porque não têm uma presença digital forte.
+        Meu trabalho é mudar isso.
       </p>
     </div>
   </section>
 
-  <section class="contato" id="contato">
-    <h2>Vamos criar seu projeto?</h2>
-    <p>Chame no WhatsApp e peça um orçamento sem compromisso.</p>
+  <section class="contact" id="contato">
+    <div class="contact-box">
+      <div class="section-title">
+        <h2>Vamos criar seu projeto?</h2>
+        <p>Chame no WhatsApp e peça um orçamento sem compromisso.</p>
+      </div>
 
-    <a class="botao" href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Vim%20pelo%20seu%20site%20e%20quero%20fazer%20um%20orçamento." target="_blank">
-      Chamar no WhatsApp
-    </a>
+      <a class="btn" href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Vim%20pelo%20seu%20site%20e%20quero%20fazer%20um%20orçamento." target="_blank">
+        Chamar no WhatsApp
+      </a>
+    </div>
   </section>
 
   <footer>
-    <p>© 2026 Marlon Corrêa - Vulgo Neymar da CBH</p>
+    <p>© 2026 Marlon Corrêa — Vulgo Neymar da CBH | Sites, artes e divulgação</p>
   </footer>
 
 </body>
