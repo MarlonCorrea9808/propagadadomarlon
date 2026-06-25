@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marlon Corrêa - Sites e Artes</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#050505;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    .hero{
+      min-height:100vh;
+      padding:25px;
+      background:
+        linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.92)),
+        url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=80");
+      background-size:cover;
+      background-position:center;
+    }
+
+    .menu{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+    }
+
+    .logo h2{
+      color:#ffcc00;
+      font-size:30px;
+      text-shadow:0 0 15px #ffcc00;
+    }
+
+    .logo span{
+      display:block;
+      margin-top:5px;
+      color:#25d366;
+      font-weight:bold;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      text-shadow:0 0 12px #25d366;
+      font-size:13px;
+    }
+
+    .menu a,
+    .botao{
+      background:#25d366;
+      color:white;
+      padding:14px 24px;
+      border-radius:40px;
+      text-decoration:none;
+      font-weight:bold;
+      display:inline-block;
+      box-shadow:0 0 20px rgba(37,211,102,.6);
+    }
+
+    .hero-texto{
+      max-width:850px;
+      margin-top:130px;
+    }
+
+    .hero-texto h1{
+      font-size:56px;
+      line-height:1.05;
+      text-transform:uppercase;
+    }
+
+    .hero-texto h1 span{
+      color:#ffcc00;
+      text-shadow:0 0 18px #ffcc00;
+    }
+
+    .hero-texto p{
+      margin:25px 0;
+      font-size:21px;
+      color:#ddd;
+      line-height:1.5;
+    }
+
+    .botoes{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .botao-amarelo{
+      background:#ffcc00;
+      color:#000;
+      box-shadow:0 0 20px rgba(255,204,0,.6);
+    }
+
+    section{
+      padding:75px 25px;
+      text-align:center;
+    }
+
+    section h2{
+      font-size:38px;
+      margin-bottom:15px;
+      color:#ffcc00;
+      text-shadow:0 0 14px #ffcc00;
+    }
+
+    section .sub{
+      max-width:700px;
+      margin:0 auto 40px;
+      color:#ccc;
+      font-size:18px;
+      line-height:1.5;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+      gap:25px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .card{
+      background:rgba(15,15,15,.95);
+      border:2px solid rgba(255,204,0,.7);
+      border-radius:22px;
+      padding:30px;
+      box-shadow:0 0 25px rgba(255,204,0,.18);
+      transition:.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 0 35px rgba(255,204,0,.45);
+    }
+
+    .card h3{
+      color:#ffcc00;
+      font-size:24px;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      color:#ccc;
+      line-height:1.5;
+    }
+
+    .portfolio{
+      background:#0b0b0b;
+    }
+
+    .trabalhos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+      gap:25px;
+      max-width:1150px;
+      margin:auto;
+    }
+
+    .trabalho{
+      background:#111;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid #333;
+      box-shadow:0 0 20px rgba(0,0,0,.8);
+      text-align:left;
+    }
+
+    .thumb{
+      height:150px;
+      background:linear-gradient(135deg, #ffcc00, #111, #25d366);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#000;
+      font-size:28px;
+      font-weight:bold;
+      text-align:center;
+      padding:20px;
+    }
+
+    .trabalho-info{
+      padding:20px;
+    }
+
+    .trabalho-info h3{
+      color:#ffcc00;
+      margin-bottom:8px;
+    }
+
+    .trabalho-info p{
+      color:#ccc;
+      font-size:15px;
+      line-height:1.4;
+    }
+
+    .precos strong{
+      display:block;
+      color:#25d366;
+      font-size:34px;
+      margin:15px 0;
+    }
+
+    .destaque{
+      border-color:#25d366;
+      box-shadow:0 0 30px rgba(37,211,102,.35);
+    }
+
+    .sobre{
+      background:
+        linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.95)),
+        linear-gradient(135deg, #111, #1c1600);
+    }
+
+    .sobre-box{
+      max-width:900px;
+      margin:auto;
+      background:#111;
+      padding:35px;
+      border-radius:25px;
+      border:1px solid #ffcc00;
+      box-shadow:0 0 25px rgba(255,204,0,.2);
+    }
+
+    .sobre-box p{
+      color:#ddd;
+      font-size:19px;
+      line-height:1.7;
+    }
+
+    .contato{
+      background:#111;
+    }
+
+    .contato p{
+      margin-bottom:25px;
+      color:#ddd;
+      font-size:19px;
+    }
+
+    footer{
+      background:#000;
+      text-align:center;
+      padding:25px;
+      color:#aaa;
+      font-size:14px;
+    }
+
+    @media(max-width:768px){
+      .hero{
+        padding:20px;
+        text-align:center;
+      }
+
+      .menu{
+        flex-direction:column;
+      }
+
+      .logo h2{
+        font-size:28px;
+      }
+
+      .logo span{
+        font-size:12px;
+      }
+
+      .hero-texto{
+        margin-top:90px;
+      }
+
+      .hero-texto h1{
+        font-size:36px;
+      }
+
+      .hero-texto p{
+        font-size:18px;
+      }
+
+      .botoes{
+        justify-content:center;
+      }
+
+      .botao,
+      .menu a{
+        width:100%;
+        max-width:320px;
+        text-align:center;
+      }
+
+      section{
+        padding:60px 18px;
+      }
+
+      section h2{
+        font-size:30px;
+      }
+
+      .thumb{
+        height:130px;
+        font-size:23px;
+      }
+
+      .sobre-box{
+        padding:25px;
+      }
+
+      .sobre-box p{
+        font-size:17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero" id="inicio">
+    <nav class="menu">
+      <div class="logo">
+        <h2>Marlon Corrêa</h2>
+        <span>Vulgo Neymar da CBH</span>
+      </div>
+
+      <a href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Vim%20pelo%20seu%20site%20e%20quero%20fazer%20um%20orçamento." target="_blank">
+        WhatsApp
+      </a>
+    </nav>
+
+    <div class="hero-texto">
+      <h1>Sites, artes e divulgação para <span>negócios da quebrada</span></h1>
+
+      <p>
+        Criação de sites, flyers, cardápios digitais e páginas profissionais para ajudar pequenos negócios,
+        artistas e empreendedores a venderem mais todos os dias.
+      </p>
+
+      <div class="botoes">
+        <a class="botao botao-amarelo" href="#portfolio">Ver meus trabalhos</a>
+        <a class="botao" href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Quero%20fazer%20um%20orçamento." target="_blank">
+          Fazer orçamento
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>O que eu faço</h2>
+    <p class="sub">
+      Soluções digitais com visual profissional, identidade forte e foco em atrair clientes pelo WhatsApp e redes sociais.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Sites Profissionais</h3>
+        <p>Sites para lancherias, barbearias, adegas, lojas, artistas, oficinas e pequenos negócios.</p>
+      </div>
+
+      <div class="card">
+        <h3>Flyers e Artes</h3>
+        <p>Artes chamativas para Instagram, WhatsApp, eventos, promoções e divulgação local.</p>
+      </div>
+
+      <div class="card">
+        <h3>Cardápio Digital</h3>
+        <p>Cardápios online com produtos, preços, fotos e botão direto para pedido no WhatsApp.</p>
+      </div>
+
+      <div class="card">
+        <h3>Divulgação</h3>
+        <p>Ideias para melhorar sua presença digital e passar mais confiança para seus clientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <h2>Meus trabalhos</h2>
+    <p class="sub">
+      Alguns modelos de projetos que já desenvolvi e posso criar para o seu negócio também.
+    </p>
+
+    <div class="trabalhos">
+      <div class="trabalho">
+        <div class="thumb">MotoMoto Lanches</div>
+        <div class="trabalho-info">
+          <h3>Site de Lancheria</h3>
+          <p>Cardápio digital com tema favela, botão de pedido e visual chamativo.</p>
+        </div>
+      </div>
+
+      <div class="trabalho">
+        <div class="thumb">Adega 19</div>
+        <div class="trabalho-info">
+          <h3>Site de Adega</h3>
+          <p>Catálogo de bebidas, botões de delivery e identidade visual forte.</p>
+        </div>
+      </div>
+
+      <div class="trabalho">
+        <div class="thumb">Barbearia</div>
+        <div class="trabalho-info">
+          <h3>Site de Barbearia</h3>
+          <p>Página com serviços, agenda, estilo moderno e foco em agendamentos.</p>
+        </div>
+      </div>
+
+      <div class="trabalho">
+        <div class="thumb">Refrilav</div>
+        <div class="trabalho-info">
+          <h3>Site de Serviços</h3>
+          <p>Site para manutenção de geladeiras, máquinas de lavar e ar-condicionado.</p>
+        </div>
+      </div>
+
+      <div class="trabalho">
+        <div class="thumb">ProdHora</div>
+        <div class="trabalho-info">
+          <h3>Projeto Musical</h3>
+          <p>Página para produtora, artistas, músicas lançadas e identidade musical.</p>
+        </div>
+      </div>
+
+      <div class="trabalho">
+        <div class="thumb">Flyers</div>
+        <div class="trabalho-info">
+          <h3>Artes para Divulgação</h3>
+          <p>Flyers para eventos, pagodes, aniversários, lanches e redes sociais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="precos">
+    <h2>Planos iniciais</h2>
+    <p class="sub">Valores acessíveis para quem está começando e quer aparecer de forma profissional.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Flyer Simples</h3>
+        <strong>R$ 50</strong>
+        <p>Arte para divulgação em redes sociais e WhatsApp.</p>
+      </div>
+
+      <div class="card destaque">
+        <h3>Página Profissional</h3>
+        <strong>R$ 250</strong>
+        <p>Site simples com visual moderno e botão direto para WhatsApp.</p>
+      </div>
+
+      <div class="card">
+        <h3>Site Completo</h3>
+        <strong>R$ 600+</strong>
+        <p>Site com várias seções, catálogo, serviços e identidade visual.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sobre">
+    <h2>Por que contratar?</h2>
+
+    <div class="sobre-box">
+      <p>
+        Meu trabalho é ajudar negócios da quebrada, artistas e empreendedores a terem uma presença digital mais forte.
+        Um site bem feito passa confiança, mostra profissionalismo e facilita o cliente chamar no WhatsApp.
+        Aqui a ideia é simples: criar algo bonito, direto e feito para vender.
+      </p>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <h2>Vamos criar seu projeto?</h2>
+    <p>Chame no WhatsApp e peça um orçamento sem compromisso.</p>
+
+    <a class="botao" href="https://wa.me/5551981415593?text=Olá,%20Marlon!%20Vim%20pelo%20seu%20site%20e%20quero%20fazer%20um%20orçamento." target="_blank">
+      Chamar no WhatsApp
+    </a>
+  </section>
+
+  <footer>
+    <p>© 2026 Marlon Corrêa - Vulgo Neymar da CBH</p>
+  </footer>
+
+</body>
+</html>
